@@ -1,23 +1,14 @@
 mod md5;
 
-use md5::md5;
-
-use md5::md5_const;
+use md5::Md5Hasher;
 
 fn main() {
-    let digest = md5(b"abc");
+    let mut hasher = Md5Hasher::new();
+    hasher.insert(b"ckczppom117946");
+    let hash = hasher.finalize();
+    let bytes = hash.as_bytes();
+    let sting = hash.as_str();
+    print!("{sting}");
 
-    let digest_c = md5_const(b"abc");
-
-    for byte in digest {
-        print!("{byte:02x}");
-    }
-
-    println!();
-
-    for byte in digest_c {
-        print!("{byte:02x}");
-    }
-
-    println!();
+    println!("\n{bytes:?}");
 }
