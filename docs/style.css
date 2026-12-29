@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #1f1f1f;
+  --surface: #2a2a2a;
+  --elevated: #353535;
+
+  --text: #f5e8d8;
+  --muted: #c8b8a8;
+
+  --primary: #ff3589;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background: var(--bg);
+  color: var(--text);
+
+  font-family: system-ui, sans-serif;
+}
+
+.container {
+  width: min(700px, 90%);
+  margin: 5rem auto;
+}
+
+header {
+  margin-bottom: 2rem;
+}
+
+header p,
+footer {
+  color: var(--muted);
+}
+
+.card {
+  padding: 1.5rem;
+
+  background: var(--surface);
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+
+  padding: 1rem;
+
+  resize: vertical;
+
+  background: var(--elevated);
+  color: var(--text);
+
+  border: 1px solid #555;
+  border-radius: 8px;
+
+  font: inherit;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+
+  margin: 0.75rem 0 1.5rem;
+
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.hash-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1rem;
+
+  background: var(--elevated);
+  border-radius: 8px;
+
+  overflow-wrap: anywhere;
+}
+
+.hash-box code {
+  flex: 1;
+
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+button {
+  padding: 0.5rem 0.8rem;
+
+  background: var(--primary);
+  color: white;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+footer {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+}

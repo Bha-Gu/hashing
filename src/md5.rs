@@ -1,3 +1,6 @@
+use wasm_bindgen::prelude::*;
+
+#[wasm_bindgen]
 pub struct Md5Hasher {
     state: [u32; 4],
     buffer: [u8; 64],
@@ -5,10 +8,30 @@ pub struct Md5Hasher {
     total_len: u64,
 }
 
+#[wasm_bindgen]
 pub struct Md5Hash {
     state: [u8; 16],
     str: [u8; 32],
 }
+
+#[wasm_bindgen]
+impl Md5Hasher {
+    #[wasm_bindgen(constructor)]
+    pub fn init() -> Self {
+        Self::new()
+    }
+
+    #[wasm_bindgen(js_name = insert)]
+    pub fn insert_wasm(&mut self, input: &[u8]) {
+        self.insert(input);
+    }
+
+    #[wasm_bindgen(js_name = finalize)]
+    pub fn finalize_wasm(&mut self) -> Md5Hash {
+        self.finalize()
+    }
+}
+
 impl Md5Hasher {
     pub const fn new() -> Self {
         Self {
@@ -158,6 +181,23 @@ impl Md5Hasher {
         self.state[1] = self.state[1].wrapping_add(b);
         self.state[2] = self.state[2].wrapping_add(c);
         self.state[3] = self.state[3].wrapping_add(d);
+    }
+}
+
+#[wasm_bindgen]
+impl Md5Hash {
+    // Rust's as_bytes() returns [u8; 16].
+    // wasm-bindgen exports the Vec<u8> as Uint8Array.
+    #[wasm_bindgen(js_name = as_bytes)]
+    pub fn bytes(&self) -> Vec<u8> {
+        self.as_bytes().to_vec()
+    }
+
+    // Rust's as_str() returns &str.
+    // JavaScript gets an owned String.
+    #[wasm_bindgen(js_name = as_str)]
+    pub fn hex(&self) -> String {
+        self.as_str().to_owned()
     }
 }
 

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Hashing Utility</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Hashing Utility</h1>
+        <p>Rust implementation compiled to WebAssembly</p>
+      </header>
+
+      <section class="card">
+        <label for="input">Input message</label>
+
+        <textarea id="input" placeholder="Enter text to hash...">
+Hello, World!</textarea>
+
+        <div class="meta">
+          <span id="byte-count">13 bytes</span>
+          <button id="clear">Clear</button>
+        </div>
+
+        <label for="output">MD5 Hash</label>
+
+        <div class="hash-box">
+          <code id="output">Loading WASM...</code>
+          <button id="copy">Copy</button>
+        </div>
+      </section>
+
+      <footer>
+        <p>Implemented in Rust.</p>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
