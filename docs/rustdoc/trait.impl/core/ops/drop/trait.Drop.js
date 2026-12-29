@@ -1,0 +1,9 @@
+(function() {
+    const implementors = Object.fromEntries([["bumpalo",[["impl&lt;const MIN_ALIGN: <a class=\"primitive\" href=\"https://doc.rust-lang.org/1.100.1/core/primitive.usize.html\">usize</a>&gt; <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"bumpalo/struct.Bump.html\" title=\"struct bumpalo::Bump\">Bump</a>&lt;MIN_ALIGN&gt;",0]]],["syn",[["impl&lt;'a&gt; <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"syn/parse/struct.ParseBuffer.html\" title=\"struct syn::parse::ParseBuffer\">ParseBuffer</a>&lt;'a&gt;",0]]],["wasm_bindgen",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"wasm_bindgen/struct.JsValue.html\" title=\"struct wasm_bindgen::JsValue\">JsValue</a>",0],["impl&lt;T: ?<a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/marker/trait.Sized.html\" title=\"trait core::marker::Sized\">Sized</a>&gt; <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"wasm_bindgen/closure/struct.ScopedClosure.html\" title=\"struct wasm_bindgen::closure::ScopedClosure\">ScopedClosure</a>&lt;'_, T&gt;",0]]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":59,"fragment_lengths":[404,304,749]}

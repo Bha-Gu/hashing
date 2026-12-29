@@ -1,0 +1,1 @@
+rd_("gbumpalofcfg_ifghashingkproc_macro2equotecsynmunicode_identlwasm_bindgenAbwasm_bindgen_macroAjwasm_bindgen_macro_supportAcwasm_bindgen_shared")

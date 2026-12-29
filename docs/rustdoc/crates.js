@@ -1,0 +1,2 @@
+window.ALL_CRATES = ["bumpalo","cfg_if","hashing","proc_macro2","quote","syn","unicode_ident","wasm_bindgen","wasm_bindgen_macro","wasm_bindgen_macro_support","wasm_bindgen_shared"];
+//{"start":21,"fragment_lengths":[9,9,10,14,8,6,16,15,21,29,22]}

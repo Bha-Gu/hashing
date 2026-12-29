@@ -1,0 +1,9 @@
+(function() {
+    const implementors = Object.fromEntries([["proc_macro2",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/cmp/trait.Ord.html\" title=\"trait core::cmp::Ord\">Ord</a> for <a class=\"struct\" href=\"proc_macro2/struct.Ident.html\" title=\"struct proc_macro2::Ident\">Ident</a>",0]]],["syn",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/cmp/trait.Ord.html\" title=\"trait core::cmp::Ord\">Ord</a> for <a class=\"struct\" href=\"syn/struct.Lifetime.html\" title=\"struct syn::Lifetime\">Lifetime</a>",0]]],["wasm_bindgen",[["impl&lt;T: <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/cmp/trait.Ord.html\" title=\"trait core::cmp::Ord\">Ord</a> + <a class=\"trait\" href=\"wasm_bindgen/trait.SafeIntegerPrimitive.html\" title=\"trait wasm_bindgen::SafeIntegerPrimitive\">SafeIntegerPrimitive</a>&gt; <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/cmp/trait.Ord.html\" title=\"trait core::cmp::Ord\">Ord</a> for <a class=\"struct\" href=\"wasm_bindgen/struct.SafeInteger.html\" title=\"struct wasm_bindgen::SafeInteger\">SafeInteger</a>&lt;T&gt;",0],["impl&lt;T: <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/cmp/trait.Ord.html\" title=\"trait core::cmp::Ord\">Ord</a>&gt; <a class=\"trait\" href=\"https://doc.rust-lang.org/1.100.1/core/cmp/trait.Ord.html\" title=\"trait core::cmp::Ord\">Ord</a> for <a class=\"enum\" href=\"wasm_bindgen/enum.Nullable.html\" title=\"enum wasm_bindgen::Nullable\">Nullable</a>&lt;T&gt;",0]]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":59,"fragment_lengths":[262,248,973]}
