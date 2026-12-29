@@ -1,0 +1,15 @@
+{
+  "name": "hashing",
+  "type": "module",
+  "version": "1.0.0",
+  "files": [
+    "hashing_bg.wasm",
+    "hashing.js",
+    "hashing.d.ts"
+  ],
+  "main": "hashing.js",
+  "types": "hashing.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
