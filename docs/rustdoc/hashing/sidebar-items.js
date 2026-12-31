@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["md5"]};
+window.SIDEBAR_ITEMS = {"mod":["md5","sha1"]};

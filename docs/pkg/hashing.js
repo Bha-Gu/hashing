@@ -1,5 +1,11 @@
 /* @ts-self-types="./hashing.d.ts" */
 
+/**
+ * The result of an MD5 hash operation.
+ *
+ * Stores the 128-bit digest in binary form and its 32-character
+ * lowercase hexadecimal representation.
+ */
 export class Md5Hash {
     static __wrap(ptr) {
         const obj = Object.create(Md5Hash.prototype);
@@ -18,6 +24,17 @@ export class Md5Hash {
         wasm.__wbg_md5hash_free(ptr, 0);
     }
     /**
+     * Returns the binary MD5 digest as a JavaScript `Uint8Array`.
+     *
+     * The returned array contains 16 bytes in little-endian digest order.
+     *
+     * This method allocates a new vector for the JavaScript binding.
+     *
+     * JavaScript equivalent:
+     *
+     * ```javascript
+     * const bytes = digest.as_bytes();
+     * ```
      * @returns {Uint8Array}
      */
     as_bytes() {
@@ -27,6 +44,15 @@ export class Md5Hash {
         return v1;
     }
     /**
+     * Returns the MD5 digest as a lowercase hexadecimal string.
+     *
+     * The returned string contains exactly 32 ASCII characters.
+     *
+     * JavaScript equivalent:
+     *
+     * ```javascript
+     * const hex = digest.as_str();
+     * ```
      * @returns {string}
      */
     as_str() {
@@ -44,6 +70,21 @@ export class Md5Hash {
 }
 if (Symbol.dispose) Md5Hash.prototype[Symbol.dispose] = Md5Hash.prototype.free;
 
+/**
+ * An incremental MD5 hasher.
+ *
+ * `Md5Hasher` accepts input in multiple chunks and maintains its internal
+ * state until [`finalize`](Md5Hasher::finalize) is called.
+ *
+ * # Example
+ *
+ * ```
+ * let mut hasher = Md5Hasher::new();
+ * hasher.insert(b"Hello ");
+ * hasher.insert(b"World!");
+ * let hash = hasher.finalize();
+ * ```
+ */
 export class Md5Hasher {
     __destroy_into_raw() {
         const ptr = this.__wbg_ptr;
@@ -56,12 +97,38 @@ export class Md5Hasher {
         wasm.__wbg_md5hasher_free(ptr, 0);
     }
     /**
+     * Finalizes the hashing operation and returns the MD5 digest.
+     *
+     * Performs MD5 padding, processes the final block, and produces
+     * the binary and hexadecimal representations of the digest.
+     *
+     * JavaScript equivalent:
+     *
+     * ```javascript
+     * const digest = hasher.finalize();
+     * console.log(digest.as_str());
+     * ```
+     *
+     * # Returns
+     *
+     * An [`Md5Hash`] containing the 16-byte digest and its hexadecimal
+     * representation.
      * @returns {Md5Hash}
      */
     finalize() {
-        const ret = wasm.md5hasher_finalize(this.__wbg_ptr);
+        const ptr = this.__destroy_into_raw();
+        const ret = wasm.md5hasher_finalize(ptr);
         return Md5Hash.__wrap(ret);
     }
+    /**
+     * Creates a new MD5 hasher.
+     *
+     * JavaScript constructor equivalent:
+     *
+     * ```javascript
+     * const hasher = new Md5Hasher();
+     * ```
+     */
     constructor() {
         const ret = wasm.md5hasher_init();
         this.__wbg_ptr = ret;
@@ -69,6 +136,19 @@ export class Md5Hasher {
         return this;
     }
     /**
+     * Inserts a chunk of input data into the hasher.
+     *
+     * This method can be called multiple times to hash incrementally.
+     *
+     * JavaScript equivalent:
+     *
+     * ```javascript
+     * hasher.insert(new Uint8Array([1, 2, 3]));
+     * ```
+     *
+     * # Arguments
+     *
+     * * `input` - A byte slice containing the input data.
      * @param {Uint8Array | number[]} input
      */
     insert(input) {
@@ -78,6 +158,165 @@ export class Md5Hasher {
     }
 }
 if (Symbol.dispose) Md5Hasher.prototype[Symbol.dispose] = Md5Hasher.prototype.free;
+
+/**
+ * The result of a SHA-1 hash operation.
+ *
+ * Stores the 160-bit digest in binary form and its 40-character
+ * lowercase hexadecimal representation.
+ */
+export class Sha1Hash {
+    static __wrap(ptr) {
+        const obj = Object.create(Sha1Hash.prototype);
+        obj.__wbg_ptr = ptr;
+        Sha1HashFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        Sha1HashFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_sha1hash_free(ptr, 0);
+    }
+    /**
+     * Returns the binary SHA-1 digest as a JavaScript `Uint8Array`.
+     *
+     * The returned array contains 20 bytes in big-endian digest order.
+     *
+     * This method allocates a new vector for the JavaScript binding.
+     *
+     * JavaScript equivalent:
+     *
+     * ```javascript
+     * const bytes = digest.as_bytes();
+     * ```
+     * @returns {Uint8Array}
+     */
+    as_bytes() {
+        const ret = wasm.sha1hash_as_bytes(this.__wbg_ptr);
+        var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v1;
+    }
+    /**
+     * Returns the SHA-1 digest as a lowercase hexadecimal string.
+     *
+     * The returned string contains exactly 40 ASCII characters.
+     *
+     * JavaScript equivalent:
+     *
+     * ```javascript
+     * const hex = digest.as_str();
+     * ```
+     * @returns {string}
+     */
+    as_str() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.sha1hash_as_str(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+}
+if (Symbol.dispose) Sha1Hash.prototype[Symbol.dispose] = Sha1Hash.prototype.free;
+
+/**
+ * An incremental SHA-1 hasher.
+ *
+ * `Sha1Hasher` accepts input in multiple chunks and maintains its internal
+ * state until [`finalize`](Sha1Hasher::finalize) is called.
+ *
+ * # Example
+ *
+ * ```
+ * let mut hasher = Sha1Hasher::new();
+ * hasher.insert(b"Hello ");
+ * hasher.insert(b"World!");
+ * let hash = hasher.finalize();
+ * ```
+ */
+export class Sha1Hasher {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        Sha1HasherFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_sha1hasher_free(ptr, 0);
+    }
+    /**
+     * Finalizes the hashing operation and returns the SHA-1 digest.
+     *
+     * Performs SHA-1 padding, processes the final block, and produces
+     * the binary and hexadecimal representations of the digest.
+     *
+     * JavaScript equivalent:
+     *
+     * ```javascript
+     * const digest = hasher.finalize();
+     * console.log(digest.as_str());
+     * ```
+     *
+     * # Returns
+     *
+     * A [`Sha1Hash`] containing the 20-byte digest and its hexadecimal
+     * representation.
+     * @returns {Sha1Hash}
+     */
+    finalize() {
+        const ptr = this.__destroy_into_raw();
+        const ret = wasm.sha1hasher_finalize(ptr);
+        return Sha1Hash.__wrap(ret);
+    }
+    /**
+     * Creates a new SHA-1 hasher.
+     *
+     * JavaScript equivalent:
+     *
+     * ```javascript
+     * const hasher = new Sha1Hasher();
+     * ```
+     */
+    constructor() {
+        const ret = wasm.sha1hasher_init();
+        this.__wbg_ptr = ret;
+        Sha1HasherFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * Inserts a chunk of input data into the hasher.
+     *
+     * This method can be called multiple times to hash incrementally.
+     *
+     * JavaScript equivalent:
+     *
+     * ```javascript
+     * hasher.insert(new Uint8Array([1, 2, 3]));
+     * ```
+     *
+     * # Arguments
+     *
+     * * `input` - A byte slice containing the input data.
+     * @param {Uint8Array | number[]} input
+     */
+    insert(input) {
+        const ptr0 = passArray8ToWasm0(input, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.sha1hasher_insert(this.__wbg_ptr, ptr0, len0);
+    }
+}
+if (Symbol.dispose) Sha1Hasher.prototype[Symbol.dispose] = Sha1Hasher.prototype.free;
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
@@ -105,6 +344,12 @@ const Md5HashFinalization = (typeof FinalizationRegistry === 'undefined')
 const Md5HasherFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_md5hasher_free(ptr, 1));
+const Sha1HashFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_sha1hash_free(ptr, 1));
+const Sha1HasherFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_sha1hasher_free(ptr, 1));
 
 function getArrayU8FromWasm0(ptr, len) {
     ptr = ptr >>> 0;
